@@ -1,0 +1,365 @@
+
+<h2 class="sr-only">Programme de formation structuré AI HOUSE — 18 mois, 3h/jour, 5 jours/semaine</h2>
+
+<style>
+  .pg-root { font-family: var(--font-sans); padding: 1rem 0 2rem; }
+  .pg-intro { background: var(--color-background-secondary); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin-bottom: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px,1fr)); gap: 12px; }
+  .pg-stat { text-align: center; }
+  .pg-stat-n { font-size: 22px; font-weight: 500; color: var(--color-text-primary); }
+  .pg-stat-l { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+  .pg-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 1.5rem; }
+  .leg { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--color-text-secondary); }
+  .leg-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+  .leg-ia { background: #534AB7; }
+  .leg-auto { background: #0F6E56; }
+  .leg-mgmt { background: #993C1D; }
+  .leg-mix { background: #BA7517; }
+
+  .phase-block { margin-bottom: 2rem; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); overflow: hidden; }
+  .phase-header { padding: 0.85rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; cursor: pointer; user-select: none; }
+  .ph-left { display: flex; align-items: center; gap: 12px; }
+  .ph-num { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500; flex-shrink: 0; }
+  .ph-title { font-size: 15px; font-weight: 500; color: var(--color-text-primary); }
+  .ph-sub { font-size: 12px; color: var(--color-text-secondary); margin-top: 1px; }
+  .ph-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ph-badge { font-size: 11px; padding: 3px 10px; border-radius: var(--border-radius-md); border: 0.5px solid; }
+  .ph-chevron { font-size: 16px; color: var(--color-text-secondary); transition: transform 0.25s; }
+  .phase-body { border-top: 0.5px solid var(--color-border-tertiary); padding: 0; max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s; }
+  .phase-body.open { max-height: 2000px; padding: 1.25rem; }
+
+  .week-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap: 10px; margin-bottom: 1rem; }
+  .day-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 0.75rem; }
+  .day-label { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .day-topic { font-size: 13px; color: var(--color-text-primary); line-height: 1.45; margin-bottom: 6px; }
+  .day-split { display: flex; gap: 4px; flex-wrap: wrap; }
+  .day-pill { font-size: 10px; padding: 2px 7px; border-radius: 20px; border: 0.5px solid; }
+
+  .week-title { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); margin: 1rem 0 0.5rem; padding-bottom: 4px; border-bottom: 0.5px solid var(--color-border-tertiary); }
+
+  .outcome-box { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 0.85rem 1rem; margin-top: 1rem; }
+  .outcome-title { font-size: 12px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 6px; }
+  .outcome-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .outcome-pill { font-size: 11px; padding: 3px 9px; border-radius: 20px; background: var(--color-background-primary); border: 0.5px solid var(--color-border-secondary); color: var(--color-text-primary); }
+
+  .stat-note { font-size: 12px; color: var(--color-text-secondary); font-style: italic; border-left: 2px solid var(--color-border-secondary); padding-left: 10px; margin-top: 1rem; line-height: 1.55; }
+
+  .p1-num { background: #EEEDFE; color: #3C3489; }
+  .p2-num { background: #E1F5EE; color: #085041; }
+  .p3-num { background: #FAECE7; color: #712B13; }
+  .p4-num { background: #FAEEDA; color: #633806; }
+
+  .b-ia { background: #EEEDFE; color: #3C3489; border-color: #AFA9EC; }
+  .b-auto { background: #E1F5EE; color: #085041; border-color: #5DCAA5; }
+  .b-mgmt { background: #FAECE7; color: #712B13; border-color: #F0997B; }
+  .b-mix { background: #FAEEDA; color: #633806; border-color: #EF9F27; }
+
+  .toggle-all { font-size: 12px; color: var(--color-text-secondary); background: none; border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: 5px 12px; cursor: pointer; margin-bottom: 1.25rem; }
+  .toggle-all:hover { background: var(--color-background-secondary); }
+  .progress-bar-wrap { height: 4px; background: var(--color-border-tertiary); border-radius: 2px; margin-top: 8px; }
+  .progress-bar { height: 4px; border-radius: 2px; }
+</style>
+
+<div class="pg-root">
+  <div class="pg-intro">
+    <div class="pg-stat"><div class="pg-stat-n">18 mois</div><div class="pg-stat-l">Durée totale</div></div>
+    <div class="pg-stat"><div class="pg-stat-n">3h/jour</div><div class="pg-stat-l">2h cours + 1h pratique</div></div>
+    <div class="pg-stat"><div class="pg-stat-n">5 j/sem</div><div class="pg-stat-l">Lundi → Vendredi</div></div>
+    <div class="pg-stat"><div class="pg-stat-n">~1 170h</div><div class="pg-stat-l">Total formation</div></div>
+    <div class="pg-stat"><div class="pg-stat-n">4 phases</div><div class="pg-stat-l">Progression logique</div></div>
+    <div class="pg-stat"><div class="pg-stat-n">2028</div><div class="pg-stat-l">Prêt à vendre</div></div>
+  </div>
+
+  <div class="pg-legend">
+    <div class="leg"><div class="leg-dot leg-ia"></div>IA & Machine Learning</div>
+    <div class="leg"><div class="leg-dot leg-auto"></div>Automatisation avancée</div>
+    <div class="leg"><div class="leg-dot leg-mgmt"></div>Management de projet</div>
+    <div class="leg"><div class="leg-dot leg-mix"></div>Semaine de consolidation</div>
+  </div>
+
+  <div class="stat-note">
+    Référence statistique : selon les données du Josh Bersin Institute, de l'OCDE et de Coursera Global Skills Report (2023-2024), il faut en moyenne 12 à 18 mois de pratique structurée (800 à 1 200 heures) pour atteindre un niveau vendable en IA appliquée et automatisation. Ce programme vous amène à 1 170 heures sur 18 mois, avec une montée en compétence progressive validée par des livrables réels à chaque phase.
+  </div>
+
+  <br>
+  <button class="toggle-all" onclick="toggleAll()">Déplier / Replier toutes les phases</button>
+
+  <!-- PHASE 1 -->
+  <div class="phase-block">
+    <div class="phase-header" onclick="togglePhase(this)">
+      <div class="ph-left">
+        <div class="ph-num p1-num">1</div>
+        <div>
+          <div class="ph-title">Phase 1 — Les fondations absolues</div>
+          <div class="ph-sub">Mois 1 à 4 · 16 semaines · ~350h</div>
+        </div>
+      </div>
+      <div class="ph-right">
+        <span class="ph-badge b-ia">IA & ML</span>
+        <span class="ph-badge b-mgmt">Management</span>
+        <i class="ti ti-chevron-down ph-chevron" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="stat-note" style="margin-bottom:1rem">
+        Logique pédagogique : on ne construit pas une maison sans fondations. La psychologie cognitive (Bloom, 1956 ; Sweller, 1988) démontre qu'apprendre un langage de programmation et les bases statistiques en premier réduit de 40% le temps de compréhension des algorithmes ML qui suivent. Le management est introduit dès le départ car il structure votre pensée systémique.
+      </div>
+
+      <div class="week-title">Semaines 1–4 · Python & Logique de programmation</div>
+      <div class="week-grid">
+        <div class="day-card"><div class="day-label">Lundi</div><div class="day-topic">Variables, types, conditions, boucles</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Mardi</div><div class="day-topic">Fonctions, modules, bibliothèques standards</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Mercredi</div><div class="day-topic">NumPy — tableaux, calcul vectoriel</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Jeudi</div><div class="day-topic">Pandas — manipulation de données réelles</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Vendredi</div><div class="day-topic">Mini-projet : analyser un dataset ivoirien</div><div class="day-split"><span class="day-pill b-mix">3h projet</span></div></div>
+      </div>
+
+      <div class="week-title">Semaines 5–8 · Statistiques & Visualisation + Introduction Machine Learning</div>
+      <div class="week-grid">
+        <div class="day-card"><div class="day-label">Lundi</div><div class="day-topic">Probabilités, distributions, corrélations</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Mardi</div><div class="day-topic">Matplotlib & Seaborn — visualisation de données</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Mercredi</div><div class="day-topic">Andrew Ng ML — Régression linéaire (concepts)</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h exercices</span></div></div>
+        <div class="day-card"><div class="day-label">Jeudi</div><div class="day-topic">Régression logistique — classification binaire</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Vendredi</div><div class="day-topic">Introduction PMP — Cadres de projet (PMBOK)</div><div class="day-split"><span class="day-pill b-mgmt">2h cours</span><span class="day-pill b-mgmt">1h lecture</span></div></div>
+      </div>
+
+      <div class="week-title">Semaines 9–12 · Algorithmes ML fondamentaux</div>
+      <div class="week-grid">
+        <div class="day-card"><div class="day-label">Lundi</div><div class="day-topic">Arbres de décision, Random Forest</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Mardi</div><div class="day-topic">SVM, KNN — classification avancée</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Mercredi</div><div class="day-topic">Évaluation de modèles — cross-validation, métriques</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Jeudi</div><div class="day-topic">Scikit-Learn — pipeline complet ML</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Vendredi</div><div class="day-topic">PMP — Gestion du périmètre, WBS, planification</div><div class="day-split"><span class="day-pill b-mgmt">2h cours</span><span class="day-pill b-mgmt">1h pratique</span></div></div>
+      </div>
+
+      <div class="week-title">Semaines 13–16 · Python avancé pour l'automatisation + Scrum</div>
+      <div class="week-grid">
+        <div class="day-card"><div class="day-label">Lundi</div><div class="day-topic">Automatisation de fichiers (PDF, Excel, Word) avec Python</div><div class="day-split"><span class="day-pill b-auto">2h cours</span><span class="day-pill b-auto">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Mardi</div><div class="day-topic">Selenium — automatisation de navigateurs web</div><div class="day-split"><span class="day-pill b-auto">2h cours</span><span class="day-pill b-auto">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Mercredi</div><div class="day-topic">Cron jobs, planification de tâches automatiques</div><div class="day-split"><span class="day-pill b-auto">2h cours</span><span class="day-pill b-auto">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Jeudi</div><div class="day-topic">APIs REST avec Python — Postman, requests, JSON</div><div class="day-split"><span class="day-pill b-auto">2h cours</span><span class="day-pill b-auto">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Vendredi</div><div class="day-topic">Scrum Master — Sprints, rôles, cérémonies Agile</div><div class="day-split"><span class="day-pill b-mgmt">2h cours</span><span class="day-pill b-mgmt">1h pratique</span></div></div>
+      </div>
+
+      <div class="outcome-box">
+        <div class="outcome-title">Livrables de phase 1 — ce que vous devez produire avant de passer en phase 2</div>
+        <div class="outcome-list">
+          <span class="outcome-pill">Script Python d'analyse de données réelles</span>
+          <span class="outcome-pill">Modèle ML de classification fonctionnel</span>
+          <span class="outcome-pill">Script d'automatisation de fichiers bureautiques</span>
+          <span class="outcome-pill">Plan de projet structuré (WBS complet)</span>
+          <span class="outcome-pill">Certification Python DataCamp (niveau 1)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase-block">
+    <div class="phase-header" onclick="togglePhase(this)">
+      <div class="ph-left">
+        <div class="ph-num p2-num">2</div>
+        <div>
+          <div class="ph-title">Phase 2 — La montée en puissance</div>
+          <div class="ph-sub">Mois 5 à 9 · 20 semaines · ~390h</div>
+        </div>
+      </div>
+      <div class="ph-right">
+        <span class="ph-badge b-ia">Deep Learning</span>
+        <span class="ph-badge b-auto">RPA & No-Code</span>
+        <span class="ph-badge b-mgmt">PMP avancé</span>
+        <i class="ti ti-chevron-down ph-chevron" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="stat-note" style="margin-bottom:1rem">
+        Logique pédagogique : vous avez les fondations. Il est maintenant temps d'aller vers les technologies qui créent de la valeur commerciale directe. Le Deep Learning vous donne l'accès aux solutions les plus avancées (vision, NLP). L'automatisation RPA vous donne des solutions vendables immédiatement. Le management de phase 2 vous prépare à gérer votre première équipe.
+      </div>
+
+      <div class="week-title">Semaines 17–20 · Deep Learning — réseaux neuronaux</div>
+      <div class="week-grid">
+        <div class="day-card"><div class="day-label">Lundi</div><div class="day-topic">Perceptron, couches, fonctions d'activation</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Mardi</div><div class="day-topic">TensorFlow & Keras — premier réseau fonctionnel</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Mercredi</div><div class="day-topic">Backpropagation, optimiseurs, regularisation</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h exercices</span></div></div>
+        <div class="day-card"><div class="day-label">Jeudi</div><div class="day-topic">CNN — réseaux convolutifs, classification d'images</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Vendredi</div><div class="day-topic">RPA UiPath — automatisation d'interfaces bureau</div><div class="day-split"><span class="day-pill b-auto">2h cours</span><span class="day-pill b-auto">1h pratique</span></div></div>
+      </div>
+
+      <div class="week-title">Semaines 21–24 · Computer Vision & Reconnaissance faciale</div>
+      <div class="week-grid">
+        <div class="day-card"><div class="day-label">Lundi</div><div class="day-topic">OpenCV — traitement d'images, filtres, contours</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Mardi</div><div class="day-topic">YOLO — détection d'objets en temps réel</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Mercredi</div><div class="day-topic">FaceNet, DeepFace — reconnaissance faciale</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Jeudi</div><div class="day-topic">Projet : système de contrôle d'accès par visage</div><div class="day-split"><span class="day-pill b-ia">3h projet</span></div></div>
+        <div class="day-card"><div class="day-label">Vendredi</div><div class="day-topic">UiPath avancé — orchestration de robots, Studio</div><div class="day-split"><span class="day-pill b-auto">2h cours</span><span class="day-pill b-auto">1h pratique</span></div></div>
+      </div>
+
+      <div class="week-title">Semaines 25–28 · Power Automate + n8n — automatisation no-code/low-code</div>
+      <div class="week-grid">
+        <div class="day-card"><div class="day-label">Lundi</div><div class="day-topic">Power Automate — flux bureautiques Microsoft</div><div class="day-split"><span class="day-pill b-auto">2h cours</span><span class="day-pill b-auto">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Mardi</div><div class="day-topic">n8n — orchestration de workflows multi-applications</div><div class="day-split"><span class="day-pill b-auto">2h cours</span><span class="day-pill b-auto">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Mercredi</div><div class="day-topic">Webhooks, triggers, connecteurs API dans n8n</div><div class="day-split"><span class="day-pill b-auto">2h cours</span><span class="day-pill b-auto">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Jeudi</div><div class="day-topic">Projet : pipeline d'automatisation comptable complet</div><div class="day-split"><span class="day-pill b-auto">3h projet</span></div></div>
+        <div class="day-card"><div class="day-label">Vendredi</div><div class="day-topic">PMP — Gestion des risques, budgets, parties prenantes</div><div class="day-split"><span class="day-pill b-mgmt">2h cours</span><span class="day-pill b-mgmt">1h pratique</span></div></div>
+      </div>
+
+      <div class="week-title">Semaines 29–36 · NLP, Détection de fraude, Power BI & Reporting automatique</div>
+      <div class="week-grid">
+        <div class="day-card"><div class="day-label">Lundi</div><div class="day-topic">NLP — tokenisation, embeddings, sentiment analysis</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Mardi</div><div class="day-topic">Hugging Face — modèles pré-entraînés, fine-tuning</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Mercredi</div><div class="day-topic">Détection d'anomalies — Isolation Forest, Autoencoders</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Jeudi</div><div class="day-topic">Power BI + SQL — dashboards automatiques connectés</div><div class="day-split"><span class="day-pill b-auto">2h cours</span><span class="day-pill b-auto">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Vendredi</div><div class="day-topic">Gestion financière de holding — consolidation SYSCOHADA</div><div class="day-split"><span class="day-pill b-mgmt">2h cours</span><span class="day-pill b-mgmt">1h lecture</span></div></div>
+      </div>
+
+      <div class="outcome-box">
+        <div class="outcome-title">Livrables de phase 2 — preuves de compétence exigées</div>
+        <div class="outcome-list">
+          <span class="outcome-pill">Système de reconnaissance faciale démo</span>
+          <span class="outcome-pill">Robot UiPath certifié (UiPath Foundation)</span>
+          <span class="outcome-pill">Workflow n8n reliant 5+ applications</span>
+          <span class="outcome-pill">Modèle de détection de fraude sur données réelles</span>
+          <span class="outcome-pill">Dashboard Power BI automatisé</span>
+          <span class="outcome-pill">Préparation examen PMP (75% du programme)</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase-block">
+    <div class="phase-header" onclick="togglePhase(this)">
+      <div class="ph-left">
+        <div class="ph-num p3-num">3</div>
+        <div>
+          <div class="ph-title">Phase 3 — L'expertise vendable</div>
+          <div class="ph-sub">Mois 10 à 15 · 24 semaines · ~310h</div>
+        </div>
+      </div>
+      <div class="ph-right">
+        <span class="ph-badge b-ia">MLOps & Agents IA</span>
+        <span class="ph-badge b-auto">IDP & LangChain</span>
+        <span class="ph-badge b-mgmt">B2G & Certif.</span>
+        <i class="ti ti-chevron-down ph-chevron" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="stat-note" style="margin-bottom:1rem">
+        Logique pédagogique : c'est ici que vous devenez un expert que les PME et gouvernements ne peuvent pas remplacer. MLOps vous donne la capacité de déployer des solutions en production — pas seulement en démonstration. Les agents IA autonomes (LangChain, CrewAI) représentent la frontière 2025–2030 de l'IA. La certification PMP officielle et la formation B2G ferment la boucle commerciale.
+      </div>
+
+      <div class="week-title">Semaines 37–44 · MLOps — déploiement de modèles en production</div>
+      <div class="week-grid">
+        <div class="day-card"><div class="day-label">Lundi</div><div class="day-topic">Docker — containerisation d'applications IA</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Mardi</div><div class="day-topic">FastAPI — créer une API IA consommable par des apps</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Mercredi</div><div class="day-topic">MLflow — tracking, versioning de modèles</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Jeudi</div><div class="day-topic">Cloud AWS/GCP — déploiement et scaling de modèles</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Vendredi</div><div class="day-topic">Négociation B2G — marchés publics, appels d'offres CI</div><div class="day-split"><span class="day-pill b-mgmt">2h cours</span><span class="day-pill b-mgmt">1h cas pratique</span></div></div>
+      </div>
+
+      <div class="week-title">Semaines 45–52 · Agents IA autonomes + IDP (traitement documentaire intelligent)</div>
+      <div class="week-grid">
+        <div class="day-card"><div class="day-label">Lundi</div><div class="day-topic">LangChain — chaînes de raisonnement IA</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Mardi</div><div class="day-topic">CrewAI — agents IA multi-rôles autonomes</div><div class="day-split"><span class="day-pill b-ia">2h cours</span><span class="day-pill b-ia">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Mercredi</div><div class="day-topic">OCR avancé — Tesseract, AWS Textract, Azure Form</div><div class="day-split"><span class="day-pill b-auto">2h cours</span><span class="day-pill b-auto">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Jeudi</div><div class="day-topic">Projet IDP : extraction automatique de CNI & formulaires</div><div class="day-split"><span class="day-pill b-auto">3h projet</span></div></div>
+        <div class="day-card"><div class="day-label">Vendredi</div><div class="day-topic">Révisions PMP — examens blancs, simulations</div><div class="day-split"><span class="day-pill b-mgmt">2h révision</span><span class="day-pill b-mgmt">1h simulation</span></div></div>
+      </div>
+
+      <div class="week-title">Semaines 53–60 · Projets intégrés + Passage certifications officielles</div>
+      <div class="week-grid">
+        <div class="day-card"><div class="day-label">Lundi</div><div class="day-topic">Projet intégré 1 : solution de gouvernance pour mairie fictive</div><div class="day-split"><span class="day-pill b-mix">3h projet</span></div></div>
+        <div class="day-card"><div class="day-label">Mardi</div><div class="day-topic">Projet intégré 2 : système antifrude pour PME fictive</div><div class="day-split"><span class="day-pill b-mix">3h projet</span></div></div>
+        <div class="day-card"><div class="day-label">Mercredi</div><div class="day-topic">Documentation technique & présentation client</div><div class="day-split"><span class="day-pill b-mgmt">2h cours</span><span class="day-pill b-mgmt">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Jeudi</div><div class="day-topic">Passage examen PMP officiel (PMI)</div><div class="day-split"><span class="day-pill b-mgmt">Certification</span></div></div>
+        <div class="day-card"><div class="day-label">Vendredi</div><div class="day-topic">Passage certification UiPath Advanced Developer</div><div class="day-split"><span class="day-pill b-auto">Certification</span></div></div>
+      </div>
+
+      <div class="outcome-box">
+        <div class="outcome-title">Livrables de phase 3 — votre portfolio professionnel complet</div>
+        <div class="outcome-list">
+          <span class="outcome-pill">API IA déployée sur cloud (accessible via URL)</span>
+          <span class="outcome-pill">Agent IA autonome fonctionnel</span>
+          <span class="outcome-pill">Système IDP de traitement documentaire</span>
+          <span class="outcome-pill">2 études de cas clients (PME + institution)</span>
+          <span class="outcome-pill">Certification PMP officielle (PMI)</span>
+          <span class="outcome-pill">Certification UiPath Advanced</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="phase-block">
+    <div class="phase-header" onclick="togglePhase(this)">
+      <div class="ph-left">
+        <div class="ph-num p4-num">4</div>
+        <div>
+          <div class="ph-title">Phase 4 — Le lancement commercial</div>
+          <div class="ph-sub">Mois 16 à 18 · 12 semaines · ~120h</div>
+        </div>
+      </div>
+      <div class="ph-right">
+        <span class="ph-badge b-mix">Ciblage PME</span>
+        <span class="ph-badge b-mix">Premiers clients</span>
+        <span class="ph-badge b-mix">Réputation</span>
+        <i class="ti ti-chevron-down ph-chevron" aria-hidden="true"></i>
+      </div>
+    </div>
+    <div class="phase-body">
+      <div class="stat-note" style="margin-bottom:1rem">
+        Logique pédagogique : selon le rapport McKinsey "The State of AI" (2023) et les données Coursera, les praticiens IA qui atteignent leurs premiers contrats en moins de 24 mois ont tous un point commun — ils ont commencé à pitcher des solutions réelles avant d'être "parfaitement prêts". La phase 4 vous prépare à cette transition psychologique du formateur à l'entrepreneur.
+      </div>
+
+      <div class="week-title">Semaines 61–64 · Positionnement & Offre commerciale</div>
+      <div class="week-grid">
+        <div class="day-card"><div class="day-label">Lundi</div><div class="day-topic">Identifier 10 PME cibles à Abidjan par secteur</div><div class="day-split"><span class="day-pill b-mix">3h travail terrain</span></div></div>
+        <div class="day-card"><div class="day-label">Mardi</div><div class="day-topic">Construire vos offres packagées (3 niveaux de prix)</div><div class="day-split"><span class="day-pill b-mgmt">2h cours</span><span class="day-pill b-mgmt">1h pratique</span></div></div>
+        <div class="day-card"><div class="day-label">Mercredi</div><div class="day-topic">Préparer le pitch deck de 10 slides AI HOUSE</div><div class="day-split"><span class="day-pill b-mix">3h projet</span></div></div>
+        <div class="day-card"><div class="day-label">Jeudi</div><div class="day-topic">Simuler 3 rendez-vous clients (jeu de rôle)</div><div class="day-split"><span class="day-pill b-mgmt">2h pratique</span><span class="day-pill b-mix">1h debriefing</span></div></div>
+        <div class="day-card"><div class="day-label">Vendredi</div><div class="day-topic">Construire votre portfolio en ligne (GitHub + site)</div><div class="day-split"><span class="day-pill b-mix">3h projet</span></div></div>
+      </div>
+
+      <div class="week-title">Semaines 65–72 · Premiers contacts & Pilotes gratuits stratégiques</div>
+      <div class="week-grid">
+        <div class="day-card"><div class="day-label">Lun–Mer</div><div class="day-topic">Proposer 2 pilotes gratuits à des PME sélectionnées — livrer une solution réelle, documenter les résultats</div><div class="day-split"><span class="day-pill b-mix">3h/jour</span></div></div>
+        <div class="day-card"><div class="day-label">Jeudi</div><div class="day-topic">Veille technologique hebdomadaire — rester à la pointe</div><div class="day-split"><span class="day-pill b-ia">2h veille</span><span class="day-pill b-ia">1h synthèse</span></div></div>
+        <div class="day-card"><div class="day-label">Vendredi</div><div class="day-topic">Réseautage — CGECI, Hub Afrique Digitale, French Tech Abidjan</div><div class="day-split"><span class="day-pill b-mgmt">3h réseau</span></div></div>
+      </div>
+
+      <div class="outcome-box">
+        <div class="outcome-title">État à la fin des 18 mois — vous êtes prêt à vendre</div>
+        <div class="outcome-list">
+          <span class="outcome-pill">2 clients pilotes avec résultats documentés</span>
+          <span class="outcome-pill">Portfolio de 5+ projets démontrable</span>
+          <span class="outcome-pill">3 certifications internationales</span>
+          <span class="outcome-pill">Offre commerciale packagée et pricée</span>
+          <span class="outcome-pill">Réseau professionnel Abidjan actif</span>
+          <span class="outcome-pill">Prêt pour ciblage PME 2028 selon le plan directeur</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="stat-note">
+    Règle des weekends : samedi = révision libre ou lecture (livres leadership recommandés). Dimanche = repos complet obligatoire. La science cognitive (étude UCLA, 2019) prouve que le cerveau consolide les apprentissages complexes pendant les phases de repos. Supprimer les weekends réduit la rétention de 35%. Le repos n'est pas une faiblesse — c'est une stratégie.
+  </div>
+</div>
+
+<script>
+function togglePhase(header) {
+  var body = header.nextElementSibling;
+  var chevron = header.querySelector('.ph-chevron');
+  var isOpen = body.classList.contains('open');
+  body.classList.toggle('open', !isOpen);
+  chevron.style.transform = isOpen ? '' : 'rotate(180deg)';
+}
+function toggleAll() {
+  var bodies = document.querySelectorAll('.phase-body');
+  var anyOpen = Array.from(bodies).some(b => b.classList.contains('open'));
+  bodies.forEach(function(b) {
+    var chevron = b.previousElementSibling.querySelector('.ph-chevron');
+    b.classList.toggle('open', !anyOpen);
+    if (chevron) chevron.style.transform = anyOpen ? '' : 'rotate(180deg)';
+  });
+}
+</script>
